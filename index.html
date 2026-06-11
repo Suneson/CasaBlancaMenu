@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b1716">
+<meta name="theme-color" content="#e9e5da">
 <meta name="description" content="Casa Blanca — Carta · Menu. Cocina italiana elaborada a la antigua tradición.">
 <title>Casa Blanca · Menú</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,28 +11,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b1716;
-    --bg2:#102220;
-    --panel:#13272480;
-    --cream:#ede8db;
-    --cream-dim:#cfc9ba;
-    --teal:#3fb3a7;
-    --teal-soft:#2c7e7a;
-    --line:#2a4844;
-    --glow-pizzas:#ffb35c;
-    --glow-entrantes:#43e8a8;
-    --glow-primeros:#5cc4ff;
-    --glow-postres:#ff85d6;
+    --bg:#e9e5da;
+    --bg2:#efebe0;
+    --panel:#f1ede2cc;
+    --teal:#2c7e7a;
+    --teal-dark:#1d5b56;
+    --teal-dim:#74948c;
+    --line:#cfc8b6;
+    --glow:#2c7e7a;
+    --glow-soft:rgba(44,126,122,.55);
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{font-size:16px}
   body{
     font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
     background:
-      radial-gradient(120% 60% at 50% -10%, #16302d 0%, transparent 60%),
+      radial-gradient(120% 60% at 50% -10%, var(--bg2) 0%, transparent 60%),
       linear-gradient(180deg, var(--bg2) 0%, var(--bg) 40%);
     background-color:var(--bg);
-    color:var(--cream);
+    color:var(--teal);
     min-height:100vh;
     overflow-x:hidden;
   }
@@ -48,79 +45,70 @@
   }
   .lang-switch button{
     font-family:inherit;font-size:.8rem;letter-spacing:.08em;
-    color:var(--cream-dim);background:transparent;
+    color:var(--teal-dim);background:transparent;
     border:1px solid var(--line);border-radius:6px;
     min-width:2.5rem;min-height:2.1rem;padding:.2rem .35rem;
     cursor:pointer;transition:all .25s ease;
   }
   .lang-switch button.on{
     color:var(--bg);background:var(--teal);border-color:var(--teal);
-    font-weight:700;box-shadow:0 0 10px rgba(63,179,167,.55);
+    font-weight:700;box-shadow:0 0 10px var(--glow-soft);
   }
   .sunburst{display:block;margin:1.6rem auto .55rem;width:74px;height:38px}
   h1{
     font-weight:600;font-size:2.15rem;line-height:1.08;
     letter-spacing:.42em;text-indent:.42em;
     color:var(--teal);
-    text-shadow:0 0 22px rgba(63,179,167,.35);
+    text-shadow:0 0 22px rgba(44,126,122,.25);
     text-transform:uppercase;
   }
   .tagline{
     font-style:italic;font-weight:400;font-size:1.02rem;
-    color:var(--cream-dim);margin-top:.45rem;letter-spacing:.02em;
+    color:var(--teal-dim);margin-top:.45rem;letter-spacing:.02em;
   }
   /* ---------- category nav ---------- */
   nav{
     position:sticky;top:0;z-index:10;
     padding:.7rem .8rem .8rem;
-    background:linear-gradient(180deg, rgba(11,23,22,.96) 70%, rgba(11,23,22,0));
+    background:linear-gradient(180deg, rgba(233,229,218,.97) 70%, rgba(233,229,218,0));
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   }
   .cats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;max-width:430px;margin:0 auto}
   .cat{
-    --g:#888;
     font-family:inherit;font-size:1rem;font-weight:600;
     letter-spacing:.07em;text-transform:uppercase;
-    color:#8e9b94;background:#101f1d;
-    border:1px solid #233b38;border-radius:10px;
+    color:var(--teal-dim);background:#e2ddce;
+    border:1px solid var(--line);border-radius:10px;
     min-height:3.4rem;padding:.5rem .55rem;line-height:1.15;
     cursor:pointer;
     transition:color .35s ease,border-color .35s ease,box-shadow .35s ease,background .35s ease;
   }
   .cat.on{
-    color:var(--g);border-color:var(--g);background:#0d1d1b;
-    text-shadow:0 0 12px var(--g);
-    box-shadow:0 0 14px var(--g),inset 0 0 10px rgba(255,255,255,.05);
+    color:#f3efe4;border-color:var(--teal);background:var(--teal);
+    text-shadow:0 0 10px rgba(255,255,255,.45);
+    box-shadow:0 0 14px var(--glow-soft),inset 0 0 10px rgba(255,255,255,.12);
     animation:pulse 2.6s ease-in-out infinite;
   }
   @keyframes pulse{
-    0%,100%{box-shadow:0 0 10px var(--g),inset 0 0 8px rgba(255,255,255,.04)}
-    50%{box-shadow:0 0 22px var(--g),inset 0 0 12px rgba(255,255,255,.07)}
+    0%,100%{box-shadow:0 0 10px var(--glow-soft),inset 0 0 8px rgba(255,255,255,.1)}
+    50%{box-shadow:0 0 24px var(--glow),inset 0 0 14px rgba(255,255,255,.18)}
   }
   @media (prefers-reduced-motion:reduce){
     .cat.on{animation:none}
     .section{transition:none}
   }
-  #b-pizzas{--g:var(--glow-pizzas)}
-  #b-entrantes{--g:var(--glow-entrantes)}
-  #b-primeros{--g:var(--glow-primeros)}
-  #b-postres{--g:var(--glow-postres)}
   /* ---------- sections ---------- */
   main{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:.4rem 1.1rem 3rem}
   .section{display:none;opacity:0;transform:translateY(14px)}
   .section.show{display:block}
   .section.in{opacity:1;transform:translateY(0);transition:opacity .4s ease,transform .4s ease}
   .sec-title{
-    text-align:center;color:var(--g,#fff);font-size:1.45rem;font-weight:600;
+    text-align:center;color:var(--teal);font-size:1.45rem;font-weight:600;
     letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;
-    margin:1.2rem 0 .2rem;text-shadow:0 0 16px var(--g);
+    margin:1.2rem 0 .2rem;text-shadow:0 0 16px rgba(44,126,122,.3);
   }
-  #s-pizzas{--g:var(--glow-pizzas)}
-  #s-entrantes{--g:var(--glow-entrantes)}
-  #s-primeros{--g:var(--glow-primeros)}
-  #s-postres{--g:var(--glow-postres)}
   .sec-note{
-    text-align:center;font-style:italic;color:var(--cream-dim);
+    text-align:center;font-style:italic;color:var(--teal-dim);
     font-size:1rem;margin:.5rem 0 1.1rem;line-height:1.4;
   }
   .sub-title{
@@ -132,27 +120,27 @@
     content:"";display:block;width:54px;height:1px;margin:.5rem auto 0;
     background:linear-gradient(90deg,transparent,var(--teal),transparent);
   }
-  .sub-note{text-align:center;font-style:italic;color:var(--cream-dim);font-size:.95rem;margin:.45rem 0 .9rem}
+  .sub-note{text-align:center;font-style:italic;color:var(--teal-dim);font-size:.95rem;margin:.45rem 0 .9rem}
   .item{
     padding:.78rem 0;border-bottom:1px solid var(--line);
   }
   .item:last-child{border-bottom:none}
   .item .row{display:flex;align-items:baseline;gap:.6rem}
   .item h3{
-    font-size:1.12rem;font-weight:700;letter-spacing:.05em;color:var(--cream);
+    font-size:1.12rem;font-weight:700;letter-spacing:.05em;color:var(--teal);
     text-transform:uppercase;flex:1 1 auto;
   }
-  .item .dots{flex:0 1 2rem;border-bottom:1px dotted #3d5a55;transform:translateY(-4px)}
+  .item .dots{flex:0 1 2rem;border-bottom:1px dotted #aaa28e;transform:translateY(-4px)}
   .item .price{
     font-size:1.12rem;font-weight:700;color:var(--teal);white-space:nowrap;
   }
   .item p{
-    font-style:italic;font-weight:400;font-size:1.02rem;line-height:1.38;
-    color:var(--cream-dim);margin-top:.18rem;padding-right:2.8rem;
+    font-style:italic;font-weight:500;font-size:1.02rem;line-height:1.38;
+    color:var(--teal-dark);margin-top:.18rem;padding-right:2.8rem;
   }
   .fine{
     margin-top:1.6rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:10px;
-    font-style:italic;font-size:.98rem;color:var(--cream-dim);text-align:center;line-height:1.45;
+    font-style:italic;font-size:.98rem;color:var(--teal-dark);text-align:center;line-height:1.45;
     background:var(--panel);
   }
   /* postres placeholder */
@@ -160,12 +148,12 @@
     text-align:center;margin:3.2rem 0;
   }
   .soon .big{
-    font-style:italic;font-size:1.7rem;color:var(--glow-postres);
-    text-shadow:0 0 18px rgba(255,133,214,.45);
+    font-style:italic;font-size:1.7rem;color:var(--teal);
+    text-shadow:0 0 18px rgba(44,126,122,.35);
   }
-  .soon .small{font-style:italic;color:var(--cream-dim);margin-top:.6rem;font-size:1.02rem}
+  .soon .small{font-style:italic;color:var(--teal-dim);margin-top:.6rem;font-size:1.02rem}
   footer{
-    text-align:center;color:#6f7f78;font-size:.85rem;letter-spacing:.3em;text-indent:.3em;
+    text-align:center;color:var(--teal-dim);font-size:.85rem;letter-spacing:.3em;text-indent:.3em;
     text-transform:uppercase;padding:0 0 2.2rem;position:relative;z-index:1;
   }
 </style>
@@ -179,7 +167,7 @@
     <button id="l-de" onclick="setLang('de')">DE</button>
     <button id="l-fr" onclick="setLang('fr')">FR</button>
   </div>
-  <svg class="sunburst" viewBox="0 0 74 38" fill="none" stroke="#3fb3a7" stroke-width="1.6" aria-hidden="true">
+  <svg class="sunburst" viewBox="0 0 74 38" fill="none" stroke="#2c7e7a" stroke-width="1.6" aria-hidden="true">
     <path d="M37 34 L37 6"/><path d="M37 34 L17 12"/><path d="M37 34 L57 12"/>
     <path d="M37 34 L7 24"/><path d="M37 34 L67 24"/>
     <path d="M37 34 L26 8"/><path d="M37 34 L48 8"/>
