@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#e9e5da">
+<meta name="description" content="Casa Blanca — Carta · Menu. Cocina italiana elaborada a la antigua tradición.">
+<title>Casa Blanca · Menú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9e5da;
+    --bg2:#efebe0;
+    --panel:#f1ede2cc;
+    --teal:#2c7e7a;
+    --teal-dark:#1d5b56;
+    --teal-dim:#74948c;
+    --line:#cfc8b6;
+    --glow:#2c7e7a;
+    --glow-soft:rgba(44,126,122,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{font-size:16px}
+  body{
+    font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    background:
+      radial-gradient(120% 60% at 50% -10%, var(--bg2) 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg2) 0%, var(--bg) 40%);
+    background-color:var(--bg);
+    color:var(--teal);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* faint paper grain, echoes the printed menu */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+  /* ---------- header ---------- */
+  header{position:relative;text-align:center;padding:1.1rem 1rem .4rem;z-index:2}
+  .lang-switch{
+    position:absolute;top:.65rem;right:.65rem;display:flex;gap:.3rem;
+  }
+  .lang-switch button{
+    font-family:inherit;font-size:.8rem;letter-spacing:.08em;
+    color:var(--teal-dim);background:transparent;
+    border:1px solid var(--line);border-radius:6px;
+    min-width:2.5rem;min-height:2.1rem;padding:.2rem .35rem;
+    cursor:pointer;transition:all .25s ease;
+  }
+  .lang-switch button.on{
+    color:var(--bg);background:var(--teal);border-color:var(--teal);
+    font-weight:700;box-shadow:0 0 10px var(--glow-soft);
+  }
+  .sunburst{display:block;margin:1.6rem auto .55rem;width:74px;height:38px}
+  h1{
+    font-weight:600;font-size:2.15rem;line-height:1.08;
+    letter-spacing:.42em;text-indent:.42em;
+    color:var(--teal);
+    text-shadow:0 0 22px rgba(44,126,122,.25);
+    text-transform:uppercase;
+  }
+  .tagline{
+    font-style:italic;font-weight:400;font-size:1.02rem;
+    color:var(--teal-dim);margin-top:.45rem;letter-spacing:.02em;
+  }
+  /* ---------- category nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:10;
+    padding:.7rem .8rem .8rem;
+    background:linear-gradient(180deg, rgba(233,229,218,.97) 70%, rgba(233,229,218,0));
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .cats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;max-width:430px;margin:0 auto}
+  .cat{
+    font-family:inherit;font-size:1rem;font-weight:600;
+    letter-spacing:.07em;text-transform:uppercase;
+    color:var(--teal-dim);background:#e2ddce;
+    border:1px solid var(--line);border-radius:10px;
+    min-height:3.4rem;padding:.5rem .55rem;line-height:1.15;
+    cursor:pointer;
+    transition:color .35s ease,border-color .35s ease,box-shadow .35s ease,background .35s ease;
+  }
+  .cat.on{
+    color:#f3efe4;border-color:var(--teal);background:var(--teal);
+    text-shadow:0 0 10px rgba(255,255,255,.45);
+    box-shadow:0 0 14px var(--glow-soft),inset 0 0 10px rgba(255,255,255,.12);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 10px var(--glow-soft),inset 0 0 8px rgba(255,255,255,.1)}
+    50%{box-shadow:0 0 24px var(--glow),inset 0 0 14px rgba(255,255,255,.18)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cat.on{animation:none}
+    .section{transition:none}
+  }
+  /* ---------- sections ---------- */
+  main{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:.4rem 1.1rem 3rem}
+  .section{display:none;opacity:0;transform:translateY(14px)}
+  .section.show{display:block}
+  .section.in{opacity:1;transform:translateY(0);transition:opacity .4s ease,transform .4s ease}
+  .sec-title{
+    text-align:center;color:var(--teal);font-size:1.45rem;font-weight:600;
+    letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;
+    margin:1.2rem 0 .2rem;text-shadow:0 0 16px rgba(44,126,122,.3);
+  }
+  .sec-note{
+    text-align:center;font-style:italic;color:var(--teal-dim);
+    font-size:1rem;margin:.5rem 0 1.1rem;line-height:1.4;
+  }
+  .sub-title{
+    color:var(--teal);font-size:1.08rem;font-weight:700;
+    letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;text-align:center;
+    margin:1.9rem 0 .25rem;
+  }
+  .sub-title::after{
+    content:"";display:block;width:54px;height:1px;margin:.5rem auto 0;
+    background:linear-gradient(90deg,transparent,var(--teal),transparent);
+  }
+  .sub-note{text-align:center;font-style:italic;color:var(--teal-dim);font-size:.95rem;margin:.45rem 0 .9rem}
+  .item{
+    padding:.78rem 0;border-bottom:1px solid var(--line);
+  }
+  .item:last-child{border-bottom:none}
+  .item .row{display:flex;align-items:baseline;gap:.6rem}
+  .item h3{
+    font-size:1.12rem;font-weight:700;letter-spacing:.05em;color:var(--teal);
+    text-transform:uppercase;flex:1 1 auto;
+  }
+  .item .dots{flex:0 1 2rem;border-bottom:1px dotted #aaa28e;transform:translateY(-4px)}
+  .item .price{
+    font-size:1.12rem;font-weight:700;color:var(--teal);white-space:nowrap;
+  }
+  .item p{
+    font-style:italic;font-weight:500;font-size:1.02rem;line-height:1.38;
+    color:var(--teal-dark);margin-top:.18rem;padding-right:2.8rem;
+  }
+  .fine{
+    margin-top:1.6rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:10px;
+    font-style:italic;font-size:.98rem;color:var(--teal-dark);text-align:center;line-height:1.45;
+    background:var(--panel);
+  }
+  /* postres placeholder */
+  .soon{
+    text-align:center;margin:3.2rem 0;
+  }
+  .soon .big{
+    font-style:italic;font-size:1.7rem;color:var(--teal);
+    text-shadow:0 0 18px rgba(44,126,122,.35);
+  }
+  .soon .small{font-style:italic;color:var(--teal-dim);margin-top:.6rem;font-size:1.02rem}
+  footer{
+    text-align:center;color:var(--teal-dim);font-size:.85rem;letter-spacing:.3em;text-indent:.3em;
+    text-transform:uppercase;padding:0 0 2.2rem;position:relative;z-index:1;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lang-switch" role="group" aria-label="Idioma / Language">
+    <button id="l-es" class="on" onclick="setLang('es')">ES</button>
+    <button id="l-en" onclick="setLang('en')">EN</button>
+    <button id="l-de" onclick="setLang('de')">DE</button>
+    <button id="l-fr" onclick="setLang('fr')">FR</button>
+  </div>
+  <svg class="sunburst" viewBox="0 0 74 38" fill="none" stroke="#2c7e7a" stroke-width="1.6" aria-hidden="true">
+    <path d="M37 34 L37 6"/><path d="M37 34 L17 12"/><path d="M37 34 L57 12"/>
+    <path d="M37 34 L7 24"/><path d="M37 34 L67 24"/>
+    <path d="M37 34 L26 8"/><path d="M37 34 L48 8"/>
+    <path d="M5 36 L69 36" stroke-width="1.2"/>
+  </svg>
+  <h1>Casa<br>Blanca</h1>
+  <p class="tagline" id="tagline">Elaborada a la antigua tradición italiana</p>
+</header>
+
+<nav>
+  <div class="cats">
+    <button class="cat on" id="b-pizzas"    onclick="setCat('pizzas')">Pizzas</button>
+    <button class="cat"    id="b-entrantes" onclick="setCat('entrantes')">Entrantes y Ensaladas</button>
+    <button class="cat"    id="b-primeros"  onclick="setCat('primeros')">Primeros Platos</button>
+    <button class="cat"    id="b-postres"   onclick="setCat('postres')">Postres</button>
+  </div>
+</nav>
+
+<main>
+  <section class="section show in" id="s-pizzas"></section>
+  <section class="section" id="s-entrantes"></section>
+  <section class="section" id="s-primeros"></section>
+  <section class="section" id="s-postres"></section>
+</main>
+
+<footer>Grupo O Sole Mio</footer>
+
+<script>
+/* ============ translations ============ */
+const UI = {
+  tagline:{es:"Elaborada a la antigua tradición italiana",en:"Crafted in the old Italian tradition",de:"Nach alter italienischer Tradition zubereitet",fr:"Élaborée selon l'ancienne tradition italienne"},
+  cats:{
+    pizzas:{es:"Pizzas",en:"Pizzas",de:"Pizzen",fr:"Pizzas"},
+    entrantes:{es:"Entrantes y Ensaladas",en:"Starters & Salads",de:"Vorspeisen & Salate",fr:"Entrées et Salades"},
+    primeros:{es:"Primeros Platos",en:"Main Courses",de:"Hauptgerichte",fr:"Plats Principaux"},
+    postres:{es:"Postres",en:"Desserts",de:"Desserts",fr:"Desserts"}
+  },
+  glutenNote:{es:"Platos sin gluten llevarán un suplemento de 2,90 €",en:"Gluten-free dishes carry a 2,90 € surcharge",de:"Glutenfreie Gerichte gegen einen Aufpreis von 2,90 €",fr:"Supplément de 2,90 € pour les plats sans gluten"},
+  vat:{es:"IGIC incluido",en:"VAT included",de:"IGIC (MwSt.) inklusive",fr:"IGIC (TVA) incluse"},
+  soonBig:{es:"Próximamente",en:"Coming soon",de:"Demnächst",fr:"Bientôt disponible"},
+  soonSmall:{es:"Pregunte a nuestro equipo por los postres del día",en:"Please ask our team about today's desserts",de:"Fragen Sie unser Team nach den Desserts des Tages",fr:"Demandez à notre équipe les desserts du jour"}
+};
+
+const D = (es,en,de,fr)=>({es,en,de,fr});
+
+/* ============ menu data ============ */
+const MENU = {
+  pizzas:{
+    note:D("Todas nuestras pizzas tienen tomate y queso mozzarella, si no se especifica",
+           "All our pizzas are made with tomato and mozzarella, unless specified",
+           "Alle unsere Pizzen werden mit Tomate und Mozzarella zubereitet, sofern nicht anders angegeben",
+           "Toutes nos pizzas sont préparées avec tomate et mozzarella, sauf indication contraire"),
+    subs:[{items:[
+      {n:"Focaccia",p:"5,90",d:D("Pan de pizza con tomate","Pizza bread with tomato and garlic","Pizzabrot mit Tomate und Knoblauch","Pain de pizza à la tomate et à l'ail")},
+      {n:"Margherita",p:"9,90",d:D("Tomate y mozzarella","Tomato and mozzarella","Tomate und Mozzarella","Tomate et mozzarella")},
+      {n:"Prosciutto",p:"12,60",d:D("Con jamón","With ham","Mit Schinken","Au jambon")},
+      {n:"Napoletana",p:"13,60",d:D("Con anchoas","With anchovies","Mit Sardellen","Aux anchois")},
+      {n:"Siciliana",p:"13,60",d:D("Aceitunas, anchoas y alcaparras","Olives, anchovies and capers","Oliven, Sardellen und Kapern","Olives, anchois et câpres")},
+      {n:"Salami",p:"13,60",d:D("Con salami","With salami","Mit Salami","Au salami")},
+      {n:"Funghi",p:"13,60",d:D("Con champiñones frescos","With fresh mushrooms","Mit frischen Champignons","Aux champignons frais")},
+      {n:"4 Stagioni",p:"14,60",d:D("Con jamón, champiñones, pimiento y aceituna","With ham, mushrooms, red peppers and olives","Mit Schinken, Champignons, Paprika und Oliven","Jambon, champignons, poivron et olives")},
+      {n:"Mista",p:"13,60",d:D("Con jamón y champiñones","With ham and fresh mushrooms","Mit Schinken und Champignons","Jambon et champignons")},
+      {n:"O'Sole Mio",p:"14,90",d:D("Jamón, champiñones, aceitunas, pimientos, cebolla y gambas","Ham, mushrooms, olives, peppers, onion and prawns","Schinken, Champignons, Oliven, Paprika, Zwiebeln und Garnelen","Jambon, champignons, olives, poivrons, oignon et crevettes")},
+      {n:"Barbacoa",p:"14,90",d:D("Con carne picada y salsa barbacoa","With minced meat and barbecue sauce","Mit Hackfleisch und Barbecuesauce","Viande hachée et sauce barbecue")},
+      {n:"Capricciosa",p:"14,60",d:D("Jamón, champiñones, aceitunas y salchichas","Ham, mushrooms, olives and sausage","Schinken, Champignons, Oliven und Würstchen","Jambon, champignons, olives et saucisse")},
+      {n:"Fileto",p:"18,90",d:D("Sin tomate, con mozzarella y tacos de solomillo","No tomato, with mozzarella and diced tenderloin","Ohne Tomate, mit Mozzarella und Rinderfiletwürfeln","Sans tomate, mozzarella et dés de filet de bœuf")},
+      {n:"Fruti di Mare",p:"15,90",d:D("Con marisco fresco","With fresh seafood","Mit frischen Meeresfrüchten","Aux fruits de mer frais")},
+      {n:"Hawaiana",p:"14,60",d:D("Jamón, plátano y piña","Ham, banana and pineapple","Schinken, Banane und Ananas","Jambon, banane et ananas")},
+      {n:"Gamberetti",p:"14,90",d:D("Con gambas","With prawns","Mit Garnelen","Aux crevettes")},
+      {n:"Pescatora",p:"14,60",d:D("Atún y cebolla","Tuna and onion","Thunfisch und Zwiebeln","Thon et oignon")},
+      {n:"Parmigiana",p:"14,60",d:D("Berenjena, queso parmesano y albahaca","Aubergine, Parmesan cheese and basil","Aubergine, Parmesan und Basilikum","Aubergine, parmesan et basilic")},
+      {n:"Verdure",p:"14,60",d:D("Con verdura fresca","With fresh mixed vegetables","Mit frischem Gemüse","Aux légumes frais")},
+      {n:"Gorgonzola",p:"14,60",d:D("Con queso roquefort","With Roquefort cheese","Mit Roquefort-Käse","Au roquefort")},
+      {n:"Romana",p:"14,60",d:D("Con salami picante","With spicy salami","Mit scharfer Salami","Au salami piquant")},
+      {n:"Bolognese",p:"14,60",d:D("Con carne picada","With minced meat","Mit Hackfleisch","À la viande hachée")},
+      {n:"Calzone",p:"13,90",d:D("Jamón, pimiento rojo y cebolla","Ham, red peppers and onion","Schinken, rote Paprika und Zwiebeln","Jambon, poivron rouge et oignon")}
+    ]}],
+    fine:["glutenNote"]
+  },
+
+  entrantes:{
+    subs:[{items:[
+      {n:"Bruschetta",p:"6,60",d:D("Tostada de pan con tomate","Toasted bread with tomato","Geröstetes Brot mit Tomate","Pain grillé à la tomate")},
+      {n:"Antipasto Toscano",x:D("(para 2 pers.)","(for 2 people)","(für 2 Pers.)","(pour 2 pers.)"),p:"32,00",d:D("Mortadela, jamón serrano, bresaola, salami dulce, burrata, frutos secos, aceitunas y caponata","Mortadella, Serrano ham, bresaola, sweet salami, burrata, nuts, olives and Sicilian caponata","Mortadella, Serrano-Schinken, Bresaola, milde Salami, Burrata, Nüsse, Oliven und sizilianische Caponata","Mortadelle, jambon serrano, bresaola, salami doux, burrata, fruits secs, olives et caponata sicilienne")},
+      {n:"Melanzane alla Parmigiana",p:"12,60",d:D("Berenjena, mozzarella y tomate","Aubergine, mozzarella and tomato","Aubergine, Mozzarella und Tomate","Aubergine, mozzarella et tomate")},
+      {n:"Avocado con Gamberi e Salsa Rosa",p:"15,60",d:D("Aguacate con gambas y salsa rosa","Avocado with prawns and pink sauce","Avocado mit Garnelen und Cocktailsauce","Avocat aux crevettes et sauce cocktail")},
+      {n:"Calamaretti Spillo",p:"14,60",d:D("Puntillas de calamar","Fried baby squid","Frittierte kleine Calamari","Petits calamars frits")},
+      {n:"Gamberetti Salté con Asparagi",p:"15,60",d:D("Gambas salteadas con espárragos","Sautéed prawns with asparagus","Gebratene Garnelen mit Spargel","Crevettes sautées aux asperges")},
+      {n:"Vongole Marinate",p:"19,60",d:D("Almejas a la marinera con salsa de tomate","Clams in marinara tomato sauce","Venusmuscheln in Marinara-Tomatensauce","Palourdes à la marinière, sauce tomate")},
+      {n:"Vongole Salté",p:"19,60",d:D("Almejas salteadas","Sautéed clams","Gebratene Venusmuscheln","Palourdes sautées")},
+      {n:"Cozze Marinate",p:"18,60",d:D("Mejillones a la marinera con salsa de tomate","Mussels in marinara tomato sauce","Miesmuscheln in Marinara-Tomatensauce","Moules à la marinière, sauce tomate")},
+      {n:"Cozze al Vapore",p:"18,60",d:D("Mejillones al vapor","Steamed mussels","Gedämpfte Miesmuscheln","Moules à la vapeur")},
+      {n:"Insalata O'Sole Mio",p:"14,60",d:D("Escarola, aguacate, gambas, manzana y mostaza dulce","Escarole, avocado, prawns, apple and homemade sweet mustard dressing","Salat, Avocado, Garnelen, Apfel und hausgemachtes süßes Senfdressing","Scarole, avocat, crevettes, pomme et moutarde douce maison")},
+      {n:"Insalata Exotica",p:"14,60",d:D("Lechuga, papaya, manzana, uvas pasas, pollo y yogur","Lettuce, papaya, apple, raisins, chicken and yoghurt","Salat, Papaya, Apfel, Rosinen, Hähnchen und Joghurt","Laitue, papaye, pomme, raisins secs, poulet et yaourt")},
+      {n:"Insalata Mista",p:"13,90",d:D("Ensalada de hortalizas del tiempo","Seasonal vegetable salad","Salat aus saisonalem Gemüse","Salade de légumes de saison")},
+      {n:"Insalata Cesare",p:"14,60",d:D("Escarola, pollo, parmesano, beicon, huevo y salsa César","Escarole, chicken, Parmesan, bacon, egg and Caesar dressing","Salat, Hähnchen, Parmesan, Speck, Ei und Caesar-Dressing","Scarole, poulet, parmesan, bacon, œuf et sauce César")},
+      {n:"Insalata Caprese",p:"11,60",d:D("Tomate con mozzarella fresca","Tomato with fresh mozzarella","Tomate mit frischem Mozzarella","Tomate et mozzarella fraîche")},
+      {n:"Verdura Grill",p:"14,60",d:D("Parrillada de verdura","Grilled vegetables","Gegrilltes Gemüse","Légumes grillés")},
+      {n:"Carpaccio di Manzo",p:"14,90",d:D("Carpaccio de solomillo, queso parmesano, fresas, rúcula y apio","Beef carpaccio, Parmesan cheese, strawberries, rocket and celery","Rindercarpaccio, Parmesan, Erdbeeren, Rucola und Sellerie","Carpaccio de bœuf, parmesan, fraises, roquette et céleri")},
+      {n:"Vitello Tonnato",p:"14,90",d:D("Ternera con salsa de atún y alcaparras","Thin slices of cold veal with a light creamy tuna sauce","Kalbfleisch mit Thunfischsauce und Kapern","Veau froid, sauce au thon et câpres")},
+      {n:"Funghi con Gamberi Salté",p:"14,60",d:D("Setas frescas salteadas con ajo y gambas","Fresh mushrooms sautéed with garlic and prawns","Frische Pilze, mit Knoblauch und Garnelen gebraten","Champignons frais sautés à l'ail et aux crevettes")},
+      {n:"Gamberi all'Aglio",p:"13,90",d:D("Gambas al ajillo","Prawns in sizzling garlic oil","Garnelen in Knoblauchöl","Crevettes à l'ail")},
+      {n:"Crocchetta",x:D("(8 pzas.)","(8 pcs.)","(8 Stück)","(8 pièces)"),p:"11,90",d:D("Croquetas caseras, varios sabores","Homemade croquettes, various flavours","Hausgemachte Kroketten, verschiedene Sorten","Croquettes maison, plusieurs saveurs")},
+      {n:"Crocchetta Gourmet",x:D("(6 pzas.)","(6 pcs.)","(6 Stück)","(6 pièces)"),p:"13,90",d:D("Croquetas caseras, varios sabores","Homemade croquettes, various flavours","Hausgemachte Kroketten, verschiedene Sorten","Croquettes maison, plusieurs saveurs")},
+      {n:"Provolone a la Piastra",p:"15,50",d:D("Provolone a la plancha con mermelada de tomate y crujiente de jamón","Grilled provolone cheese with tomato jam and crispy Iberian ham","Gegrillter Provolone mit Tomatenmarmelade und knusprigem Schinken","Provolone grillé, confiture de tomate et croustillant de jambon")},
+      {n:"Formaggio Fritto",p:"13,50",d:D("Queso frito con salsa de frambuesa","Fried cheese with raspberry sauce","Gebackener Käse mit Himbeersauce","Fromage frit, sauce framboise")},
+      {n:"Formaggio Herreño Affumicato",p:"12,90",d:D("Queso herreño ahumado a la plancha con mermelada y nueces","Grilled smoked Herreño cheese with jam and walnuts","Geräucherter Käse aus El Hierro, gegrillt, mit Marmelade und Walnüssen","Fromage fumé d'El Hierro grillé, confiture et noix")},
+      {n:"Huevos Rotos",p:"14,60",d:D("Huevos, papas y jamón ibérico","Fried eggs over chips with Iberian ham","Spiegeleier auf Bratkartoffeln mit iberischem Schinken","Œufs cassés, pommes de terre et jambon ibérique")},
+      {n:"Papas Arrugadas con Mojo Picón",p:"9,90",d:D("Papas canarias con mojo picón","Canarian small salted potatoes with spicy mojo sauce","Kanarische Runzelkartoffeln mit pikanter Mojo-Sauce","Pommes de terre canariennes au mojo picón")}
+    ]}],
+    fine:["glutenNote"]
+  },
+
+  primeros:{
+    subs:[
+      {t:D("Platos Recomendados","House Recommendations","Empfehlungen des Hauses","Recommandations de la Maison"),
+       tn:D("Elaboraciones propias","Our own creations","Eigene Kreationen","Élaborations maison"),
+       items:[
+        {n:"Tagliatelle O'Sole Mio",p:"15,90",d:D("Nata, gambas y calabacín","Cream, prawns and courgettes","Sahne, Garnelen und Zucchini","Crème, crevettes et courgettes")},
+        {n:"Tortellini Crema",p:"15,60",d:D("Jamón, champiñones y nata","Ham, mushrooms and cream","Schinken, Champignons und Sahne","Jambon, champignons et crème")},
+        {n:"Ravioli Gero",p:"15,60",d:D("Relleno de espinacas, requesón, salsa de champiñones, gambas y tomate","Stuffed with spinach and ricotta; mushroom sauce, prawns and tomato","Gefüllt mit Spinat und Ricotta; Champignonsauce, Garnelen und Tomate","Farcis aux épinards et à la ricotta ; sauce aux champignons, crevettes et tomate")},
+        {n:"Ravioli O'Sole Mio",p:"15,60",d:D("Relleno de requesón, espinaca, nata, gamba y calabacín","Stuffed with ricotta and spinach; cream, prawns and courgettes","Gefüllt mit Ricotta und Spinat; Sahne, Garnelen und Zucchini","Farcis à la ricotta et aux épinards ; crème, crevettes et courgettes")},
+        {n:"Fioqueti di Pera",p:"16,60",d:D("Fioqueti rellenos de pera","Fioqueti stuffed with pear","Fioqueti mit Birnenfüllung","Fioqueti farcis à la poire")}
+      ]},
+      {t:D("Pasta y Risotto","Pasta & Risotto","Pasta & Risotto","Pâtes et Risotto"),
+       items:[
+        {n:"Gnocchi al Pomodoro",p:"13,60",d:D("Gnocchi con tomate","Gnocchi with tomato","Gnocchi mit Tomatensauce","Gnocchis à la tomate")},
+        {n:"Maccheroni Amatriciana",p:"14,60",d:D("Macarrones, tomate, beicon y cebolla","Macaroni, tomato, bacon and onion","Maccheroni, Tomate, Speck und Zwiebeln","Macaronis, tomate, bacon et oignon")},
+        {n:"Maccheroni con Gorgonzola",p:"14,60",d:D("Macarrones con queso roquefort y nata","Macaroni with Roquefort cheese and cream","Maccheroni mit Roquefort und Sahne","Macaronis au roquefort et à la crème")},
+        {n:"Spaghetti Bolognese",p:"14,60",d:D("Spaghetti con tomate y carne molida","Spaghetti with tomato and minced beef","Spaghetti mit Tomate und Hackfleisch","Spaghettis à la tomate et viande hachée")},
+        {n:"Spaghetti Carbonara Italiano",p:"14,60",d:D("Spaghetti con huevo y guanciale — disponemos de la opción con nata y beicon","Spaghetti with egg and guanciale — also available with cream and bacon","Spaghetti mit Ei und Guanciale — auch mit Sahne und Speck erhältlich","Spaghettis à l'œuf et au guanciale — aussi disponibles à la crème et au bacon")},
+        {n:"Spaghetti Cartoccio",x:D("(2 personas)","(2 people)","(2 Pers.)","(2 pers.)"),p:"38,00",d:D("Spaghetti con marisco, asado en papel aluminio","Spaghetti with shellfish baked in foil","Spaghetti mit Meeresfrüchten, in Folie gegart","Spaghettis aux fruits de mer cuits en papillote")},
+        {n:"Spaghetti Ortolana",p:"14,60",d:D("Spaghetti con verduras frescas","Spaghetti with fresh vegetables","Spaghetti mit frischem Gemüse","Spaghettis aux légumes frais")},
+        {n:"Tagliatelle Gamberetti",p:"15,60",d:D("Tallarines con gambas y tomate","Noodles with prawns and tomato","Tagliatelle mit Garnelen und Tomate","Tagliatelles aux crevettes et à la tomate")},
+        {n:"Tagliatelle Nere di Mare",p:"17,60",d:D("Tallarines con marisco","Noodles with seafood","Schwarze Tagliatelle mit Meeresfrüchten","Tagliatelles noires aux fruits de mer")},
+        {n:"Risotto Ortolano",p:"14,90",d:D("Arroz con verduras frescas","Rice with fresh vegetables","Risotto mit frischem Gemüse","Risotto aux légumes frais")},
+        {n:"Risotto Frutti di Mare",p:"17,60",d:D("Arroz con mariscos","Rice with seafood","Risotto mit Meeresfrüchten","Risotto aux fruits de mer")},
+        {n:"Risotto Funghi Porcini",p:"17,60",d:D("Arroz con setas porcini","Porcini mushroom rice","Risotto mit Steinpilzen","Risotto aux cèpes")},
+        {n:"Riso Gero",p:"15,90",d:D("Arroz con pollo y verdura, al estilo asiático","Rice with chicken and vegetables, Asian style","Reis mit Hähnchen und Gemüse nach asiatischer Art","Riz au poulet et aux légumes, façon asiatique")},
+        {n:"Cannelloni",p:"13,90",d:D("Rellenos de carne y espinacas","Stuffed with meat and spinach","Gefüllt mit Fleisch und Spinat","Farcis à la viande et aux épinards")},
+        {n:"Lasagna",p:"13,90",d:D("Casera tradicional de carne","Traditional homemade meat lasagne","Traditionelle hausgemachte Fleischlasagne","Lasagnes maison traditionnelles à la viande")},
+        {n:"Spaghetti della Nonna",p:"18,60",d:D("Tomate natural, ajo y dados de solomillo","Fresh tomatoes, garlic and diced tenderloin","Frische Tomaten, Knoblauch und Rinderfiletwürfel","Tomates fraîches, ail et dés de filet de bœuf")}
+      ]},
+      {t:D("Pescados","Fish","Fisch","Poissons"),
+       tn:D("Servidos con papas arrugadas","Served with small Canarian salted potatoes","Serviert mit kanarischen Runzelkartoffeln","Servis avec pommes de terre canariennes"),
+       items:[
+        {n:"Tonno al Ferri",p:"23,60",d:D("Atún a la parrilla","Grilled tuna","Gegrillter Thunfisch","Thon grillé")},
+        {n:"Calamari Romana",p:"23,60",d:D("Calamares saharianos a la romana","Saharan squid fried in batter","Saharische Calamari im Backteig","Calamars sahariens à la romaine")},
+        {n:"Salmone Griglia",p:"24,60",d:D("Salmón a la parrilla","Grilled salmon","Gegrillter Lachs","Saumon grillé")},
+        {n:"Cernia alla Piastra",p:"24,90",d:D("Cherne a la plancha","Grilled wreckfish","Gegrillter Wrackbarsch","Cernier grillé à la plancha")},
+        {n:"Pescado Fresco",p:"24,60",d:D("Pescado del día","Fresh fish of the day","Frischer Fisch des Tages","Poisson frais du jour")}
+      ]},
+      {t:D("Carnes","Meat","Fleisch","Viandes"),
+       tn:D("Servidas con papas fritas","Served with french fries","Serviert mit Pommes frites","Servies avec des frites"),
+       items:[
+        {n:"Scaloppina de Solomillo Gero",p:"23,90",d:D("Solomillo, mozzarella y jamón serrano con salsa de nata","Slice of tenderloin steak, mozzarella and cured ham in a cream sauce","Rinderfilet, Mozzarella und Serrano-Schinken mit Sahnesauce","Filet de bœuf, mozzarella et jambon serrano, sauce à la crème")},
+        {n:"Scaloppina de Solomillo alla Crema",p:"23,90",d:D("Ternera, champiñones, jamón y salsa de nata","Slice of tenderloin steak, mushrooms, ham and a cream sauce","Rinderfilet, Champignons, Schinken und Sahnesauce","Filet de bœuf, champignons, jambon et sauce à la crème")},
+        {n:"Cotoleta alla Milanese",p:"21,60",d:D("Solomillo a la vienesa","Breaded slice of tenderloin steak","Paniertes Rinderfilet nach Wiener Art","Filet de bœuf pané à la viennoise")},
+        {n:"Pollo alla Thailandese",p:"18,60",d:D("Pollo, verduras, sésamo y miel con arroz","Chicken, vegetables, sesame and honey with rice","Hähnchen, Gemüse, Sesam und Honig, mit Reis","Poulet, légumes, sésame et miel, servi avec du riz")},
+        {n:"Pollo al Limone",p:"17,60",d:D("Pollo con salsa de limón","Chicken with lemon sauce","Hähnchen mit Zitronensauce","Poulet sauce citron")},
+        {n:"Pollo al Grill",p:"16,90",d:D("Pollo a la parrilla","Grilled chicken","Gegrilltes Hähnchen","Poulet grillé")},
+        {n:"Filetto Crema",p:"24,90",d:D("Solomillo, jamón y salsa cremosa de champiñones","Tenderloin steak, ham and fresh creamy mushroom sauce","Rinderfilet, Schinken und cremige Champignonsauce","Filet de bœuf, jambon et sauce crémeuse aux champignons")},
+        {n:"Filetto Gorgonzola",p:"24,90",d:D("Solomillo con roquefort","Tenderloin steak with Roquefort sauce","Rinderfilet mit Roquefortsauce","Filet de bœuf au roquefort")},
+        {n:"Filetto Gero",p:"24,90",d:D("Solomillo con cebolla y pimiento","Tenderloin steak with onions and red peppers","Rinderfilet mit Zwiebeln und Paprika","Filet de bœuf aux oignons et poivrons")},
+        {n:"Filetto Pepe",p:"24,90",d:D("Solomillo a la pimienta verde","Tenderloin steak with green pepper sauce","Rinderfilet mit grüner Pfeffersauce","Filet de bœuf au poivre vert")},
+        {n:"Filetto Ferri",p:"23,50",d:D("Solomillo a la parrilla","Grilled tenderloin steak","Gegrilltes Rinderfilet","Filet de bœuf grillé")},
+        {n:"Lomo Alto al Grill",p:"26,60",d:D("1 mes de maduración","Grilled steak matured for 1 month","Gegrilltes Steak, 1 Monat gereift","Steak grillé, maturé 1 mois")},
+        {n:"Entrecote al Grill",p:"19,90",d:D("Entrecot con papas y ensalada","Entrecôte with chips and salad","Entrecôte mit Pommes und Salat","Entrecôte, frites et salade")}
+      ]},
+      {t:D("Parrilladas","Mixed Grill Platters","Grillplatten","Grillades"),
+       items:[
+        {n:"Misto di Pesce Fresco",x:D("(para 2 pers.)","(for 2 people)","(für 2 Pers.)","(pour 2 pers.)"),p:"56,60",d:D("Parrillada de pescado fresco","Grilled fresh fish platter","Gegrillte Platte mit frischem Fisch","Plateau de poissons frais grillés")},
+        {n:"Grigliata di Carne Mista",x:D("(para 2 pers.)","(for 2 people)","(für 2 Pers.)","(pour 2 pers.)"),p:"56,60",d:D("Parrillada de carne mixta","Mixed grilled meat platter","Gemischte Grillfleischplatte","Plateau de viandes grillées")}
+      ]},
+      {t:D("Guarniciones","Sides","Beilagen","Garnitures"),
+       items:[
+        {n:"Verdura Salteada",p:"4,50",d:D("","Sautéed vegetables","Gebratenes Gemüse","Légumes sautés")},
+        {n:"Ensalada Mixta",p:"4,50",d:D("","Mixed salad","Gemischter Salat","Salade mixte")},
+        {n:"Arroz",p:"4,50",d:D("","Rice","Reis","Riz")},
+        {n:"Papas Fritas",p:"4,50",d:D("","Chips","Pommes frites","Frites")},
+        {n:"Papas Arrugadas",p:"4,50",d:D("","Canarian salted potatoes","Kanarische Runzelkartoffeln","Pommes de terre canariennes")},
+        {n:"Salsas",p:"3,90",d:D("Pimienta · 4 quesos · champiñones","Sauces: pepper · four cheese · mushroom","Saucen: Pfeffer · Vier-Käse · Champignon","Sauces : poivre · 4 fromages · champignons")}
+      ]}
+    ],
+    fine:["glutenNote","vat"]
+  },
+
+  postres:{empty:true}
+};
+
+/* ============ rendering ============ */
+let lang = localStorage.getItem("cb-lang") || "es";
+let cat = "pizzas";
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+function renderSection(id){
+  const data = MENU[id];
+  const el = $("s-"+id);
+  let h = `<h2 class="sec-title">${esc(UI.cats[id][lang])}</h2>`;
+  if(data.empty){
+    h += `<div class="soon"><div class="big">${esc(UI.soonBig[lang])}</div>
+          <div class="small">${esc(UI.soonSmall[lang])}</div></div>`;
+    el.innerHTML = h; return;
+  }
+  if(data.note) h += `<p class="sec-note">${esc(data.note[lang])}</p>`;
+  for(const sub of data.subs){
+    if(sub.t) h += `<h3 class="sub-title">${esc(sub.t[lang])}</h3>`;
+    if(sub.tn) h += `<p class="sub-note">${esc(sub.tn[lang])}</p>`;
+    for(const it of sub.items){
+      const extra = it.x ? ` <small>${esc(it.x[lang])}</small>` : "";
+      const desc = it.d[lang] ? `<p>${esc(it.d[lang])}</p>` : "";
+      h += `<div class="item"><div class="row"><h3>${esc(it.n)}${extra}</h3><span class="dots"></span><span class="price">${it.p}&nbsp;€</span></div>${desc}</div>`;
+    }
+  }
+  if(data.fine) h += `<div class="fine">${data.fine.map(k=>esc(UI[k][lang])).join("<br>")}</div>`;
+  el.innerHTML = h;
+}
+
+function renderAll(){
+  ["pizzas","entrantes","primeros","postres"].forEach(renderSection);
+  $("tagline").textContent = UI.tagline[lang];
+  for(const c of ["pizzas","entrantes","primeros","postres"])
+    $("b-"+c).textContent = UI.cats[c][lang];
+  document.documentElement.lang = lang;
+}
+
+function setLang(l){
+  lang = l;
+  localStorage.setItem("cb-lang", l);
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("on"));
+  $("l-"+l).classList.add("on");
+  renderAll();
+}
+
+function setCat(c){
+  if(c === cat) return;
+  const prev = $("s-"+cat), next = $("s-"+c);
+  document.querySelectorAll(".cat").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false")});
+  const btn = $("b-"+c);
+  btn.classList.add("on"); btn.setAttribute("aria-pressed","true");
+  cat = c;
+  prev.classList.remove("in");
+  setTimeout(()=>{
+    prev.classList.remove("show");
+    next.classList.add("show");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>next.classList.add("in")));
+    window.scrollTo({top:0, behavior:"instant"});
+  }, 180);
+}
+
+document.querySelectorAll(".cat").forEach(b=>b.setAttribute("aria-pressed", b.classList.contains("on") ? "true" : "false"));
+$("l-"+lang).classList.add("on");
+if(lang !== "es"){ document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.remove("on")); $("l-"+lang).classList.add("on"); }
+renderAll();
+</script>
+</body>
+</html>
